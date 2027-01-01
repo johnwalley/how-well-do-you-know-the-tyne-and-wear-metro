@@ -1,7 +1,5 @@
 # How well do you know the Tyne and Wear Metro?
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/2a111b46-fa9e-4001-8023-41e55b380bfd/deploy-status)](https://app.netlify.com/sites/metro-quiz/deploys)
-
 ## Get started
 
 Install the dependencies...
@@ -30,6 +28,25 @@ npm run build
 ```
 
 You can run the newly built app with `npm run start`. This uses [sirv](https://github.com/lukeed/sirv), which is included in your package.json's `dependencies` so that the app will work when you deploy to platforms like [Heroku](https://heroku.com).
+
+## Deploying to Cloudflare Pages
+
+The site is fully static, so it deploys as a Cloudflare Pages project connected to this Git repository. Use these build settings:
+
+| Setting                | Value           |
+| ---------------------- | --------------- |
+| Framework preset       | None            |
+| Build command          | `npm run build` |
+| Build output directory | `public`        |
+
+The Node.js version comes from `.nvmrc`. Cloudflare installs dependencies with `npm ci` before running the build.
+
+To deploy from your machine instead, build and upload with Wrangler:
+
+```bash
+npm run build
+npx wrangler pages deploy public --project-name <your-project-name>
+```
 
 ## Single-page app mode
 
